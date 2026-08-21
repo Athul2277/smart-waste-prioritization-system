@@ -1,0 +1,136 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: dark;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #020617;
+  color: #f8fafc;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.16), transparent 30%), #020617;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* --------------------------------------------------------------------- */
+/* Light theme                                                           */
+/* Rather than rewriting every component's Tailwind classes (a full      */
+/* redesign the fix prompt explicitly said not to do), we override the   */
+/* small, finite set of neutral surface/text/border utility classes that */
+/* are actually used across the app when [data-theme="light"] is set on */
+/* <html>. Accent colors (emerald/amber/rose/sky) are left as-is -- their */
+/* low-opacity tints read fine on a light background too.                */
+/* --------------------------------------------------------------------- */
+:root[data-theme='light'] {
+  color-scheme: light;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+:root[data-theme='light'] body {
+  background: radial-gradient(circle at top left, rgba(16, 185, 129, 0.08), transparent 30%), #f1f5f9;
+}
+
+:root[data-theme='light'] .bg-slate-950,
+:root[data-theme='light'] .bg-slate-950\/40,
+:root[data-theme='light'] .bg-slate-950\/60,
+:root[data-theme='light'] .bg-slate-950\/70 {
+  background-color: #ffffff !important;
+}
+
+:root[data-theme='light'] .bg-slate-900,
+:root[data-theme='light'] .bg-slate-900\/40,
+:root[data-theme='light'] .bg-slate-900\/60,
+:root[data-theme='light'] .bg-slate-900\/70,
+:root[data-theme='light'] .bg-slate-900\/80 {
+  background-color: #f8fafc !important;
+}
+
+:root[data-theme='light'] .bg-slate-800,
+:root[data-theme='light'] .bg-slate-800\/70,
+:root[data-theme='light'] .bg-slate-800\/80,
+:root[data-theme='light'] .bg-slate-700 {
+  background-color: #e2e8f0 !important;
+}
+
+:root[data-theme='light'] .bg-white\/5 {
+  background-color: rgba(15, 23, 42, 0.04) !important;
+}
+:root[data-theme='light'] .bg-white\/10 {
+  background-color: rgba(15, 23, 42, 0.06) !important;
+}
+
+:root[data-theme='light'] .border-white\/10,
+:root[data-theme='light'] .border-white\/15 {
+  border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+:root[data-theme='light'] .text-white {
+  color: #0f172a !important;
+}
+:root[data-theme='light'] .text-slate-100 {
+  color: #1e293b !important;
+}
+:root[data-theme='light'] .text-slate-200 {
+  color: #334155 !important;
+}
+:root[data-theme='light'] .text-slate-300 {
+  color: #475569 !important;
+}
+:root[data-theme='light'] .text-slate-400 {
+  color: #64748b !important;
+}
+:root[data-theme='light'] .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+/* --------------------------------------------------------------------- */
+/* Page transition + reduced motion                                      */
+/* --------------------------------------------------------------------- */
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-transition {
+  animation: page-fade-in 0.28s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-transition {
+    animation: none;
+  }
+  * {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Visible keyboard focus ring for accessibility, without adding an
+ * outline to every mouse click. */
+:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+}

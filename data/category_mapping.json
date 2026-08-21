@@ -1,0 +1,16 @@
+{
+  "_meta": {
+    "description": "Maps the pretrained checkpoint's raw detection classes to the six citizen-facing display categories. Any raw class not present in 'mapping' falls back to 'Mixed' at runtime (see detection.py) rather than failing.",
+    "source_model": "community YOLOv8n waste-detection checkpoint (Glass/Metal/Paper/Plastic/Waste, TACO-derived), see README Model Source & Citation",
+    "honesty_note": "This checkpoint's raw classes are coarse material categories, not a fine-grained TACO-style class list. Because of that, 'Metal' -> Construction and 'Paper' -> Organic below are approximations, not certainties -- a metal object is not always construction debris, and paper is not always organic waste. 'Glass' and the catch-all 'Waste' class default to Mixed. This checkpoint currently has no direct signal for E-Waste or Biomedical waste at all, so those two display categories will rarely or never be produced until a richer checkpoint is swapped in -- this is disclosed in the About/Methodology panel, not hidden.",
+    "display_categories": ["Plastic", "Organic", "Construction", "Mixed", "E-Waste", "Biomedical"],
+    "default_category": "Mixed"
+  },
+  "mapping": {
+    "Plastic": "Plastic",
+    "Paper": "Organic",
+    "Metal": "Construction",
+    "Glass": "Mixed",
+    "Waste": "Mixed"
+  }
+}
